@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astronomski koledar 2027 | Sončni blog</title>
+<style>
+:root{color-scheme:light;--ak-bg:#f6f8fc;--ak-ink:#18233e;--ak-muted:#59667f;--ak-line:#dae1ed;--ak-accent:#315cb0;--ak-card:#fff;--ak-hover:#eaf0fb}
+*{box-sizing:border-box}body{margin:0;background:var(--ak-bg);color:var(--ak-ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.45}
+.ak-wrap{max-width:1000px;margin:16px auto;padding:16px}.ak-head h1{font-size:clamp(1.6rem,4vw,2.6rem);margin:0 0 8px}.ak-head p{margin:0 0 20px;color:var(--ak-muted)}
+.ak-main{background:var(--ak-card);border:1px solid var(--ak-line);border-radius:18px;padding:clamp(12px,2.5vw,24px);box-shadow:0 4px 22px #1729560b}
+.ak-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.ak-nav h2{margin:0;text-align:center;font-size:clamp(1.3rem,3vw,1.8rem)}
+.ak-btn,.ak-select{font:inherit;color:var(--ak-ink);border:1px solid var(--ak-line);background:#fff;border-radius:9px;padding:9px 14px;cursor:pointer}.ak-btn:hover:not(:disabled){background:var(--ak-hover)}.ak-btn:disabled{opacity:.35;cursor:default}.ak-select{display:block;width:100%;margin:0 0 18px}.ak-btn:focus-visible,.ak-day:focus-visible,.ak-select:focus-visible,.ak-event:focus-visible{outline:3px solid var(--ak-accent);outline-offset:2px}
+.ak-weekdays,.ak-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.ak-weekdays{margin-bottom:5px}.ak-weekdays span{text-align:center;color:var(--ak-muted);font-size:.75rem;font-weight:700;padding:8px 0}
+.ak-day{min-height:83px;width:100%;padding:7px 5px;border:1px solid var(--ak-line);border-radius:9px;background:#fff;cursor:pointer;display:flex;align-items:center;flex-direction:column;gap:8px;color:var(--ak-ink);font:inherit}.ak-day.has-events{background:#edf3ff;border-color:#c7d6f2;font-weight:700}.ak-day:hover{background:#e2ecff}.ak-day[aria-pressed="true"]{outline:2px solid var(--ak-accent);background:#dce9ff}.ak-blank{min-height:83px}.ak-daynum{font-size:.94rem}.ak-icons{font-size:.9rem;line-height:1.25;text-align:center;overflow-wrap:anywhere}.ak-dot{margin:0 1px}
+.ak-legend{display:flex;flex-wrap:wrap;gap:9px 17px;margin:17px 0;font-size:.85rem;color:var(--ak-muted)}
+.ak-details{border:1px solid var(--ak-line);border-radius:11px;background:#f9fbff;padding:12px 16px;margin:12px 0 18px}.ak-details h3{margin:0 0 7px}.ak-details p{margin:6px 0}.ak-details[hidden]{display:none}
+.ak-list-title{border-top:1px solid var(--ak-line);padding-top:16px;margin-top:12px;font-size:1.1rem}.ak-list{list-style:none;margin:0;padding:0}.ak-list li{border-bottom:1px solid var(--ak-line)}.ak-event{width:100%;display:flex;gap:14px;text-align:left;background:none;border:0;padding:13px 4px;cursor:pointer;color:inherit;font:inherit}.ak-event:hover{background:#f5f8ff}.ak-date{flex:none;background:#edf3ff;border-radius:9px;min-width:53px;padding:7px;text-align:center;font-weight:700}.ak-event strong{display:block}.ak-event small{display:block;color:var(--ak-muted);font-size:.85rem;margin-top:3px}
+.ak-footer{margin-top:22px;font-size:.85rem;color:var(--ak-muted)}.ak-footer a{color:var(--ak-accent)}.ak-count{font-size:.8rem;color:var(--ak-muted);text-align:center}
+@media(max-width:580px){.ak-wrap{padding:7px}.ak-main{padding:10px}.ak-grid,.ak-weekdays{gap:3px}.ak-day,.ak-blank{min-height:58px}.ak-day{gap:4px;padding:4px 1px;border-radius:6px}.ak-daynum{font-size:.79rem}.ak-icons{font-size:.65rem}.ak-weekdays span{font-size:.62rem}.ak-nav .ak-btn{padding:7px 10px}.ak-legend{font-size:.73rem}}
+</style>
+</head>
+<body>
+<div class="ak-wrap" id="astronomski-koledar-2027">
+<header class="ak-head"><h1>🌌 Astronomski koledar 2027</h1><p>Najzanimivejši astronomski dogodki leta, s poudarkom na opazovanju iz Slovenije. Klikni označen datum za opis.</p></header>
+<main class="ak-main">
+<nav class="ak-nav" aria-label="Menjava mesecev"><button class="ak-btn" id="ak-prev" type="button" aria-label="Prejšnji mesec">❮</button><div><h2 id="ak-month-title"></h2><div class="ak-count" id="ak-count"></div></div><button class="ak-btn" id="ak-next" type="button" aria-label="Naslednji mesec">❯</button></nav>
+<label for="ak-month" class="ak-count" style="display:block;text-align:left;margin-bottom:5px">Izberi mesec</label><select class="ak-select" id="ak-month"></select>
+<div class="ak-weekdays" aria-hidden="true"><span>PON</span><span>TOR</span><span>SRE</span><span>ČET</span><span>PET</span><span>SOB</span><span>NED</span></div>
+<div class="ak-grid" id="ak-days" aria-label="Koledar meseca"></div>
+<div class="ak-legend"><span>☄️ Meteorski roji</span><span>🪐 Planeti</span><span>🌕 Lunine mene</span><span>🌘 Mrki</span><span>☀️ Letni časi</span></div>
+<section class="ak-details" id="ak-details" hidden aria-live="polite"></section>
+<h3 class="ak-list-title">Dogodki v mesecu</h3><ul class="ak-list" id="ak-list"></ul>
+</main>
+<footer class="ak-footer"><p><strong>Opomba:</strong> Pri meteorskih rojih je naveden okvirni maksimum. Vremenske in Lunine razmere odločajo o dejanski vidnosti. Podatki so informativni; pred opazovanjem preveri posodobljene efemeride.</p><p>Viri: <a href="https://www.astropixels.com/almanac/almanac21/almanac2027gmt.html" target="_blank" rel="noopener">AstroPixels</a>, <a href="https://www.imo.net/meteor-shower-calendar-2027/" target="_blank" rel="noopener">IMO</a>, <a href="https://eclipse.gsfc.nasa.gov/" target="_blank" rel="noopener">NASA Eclipse</a>. Sonca nikoli ne opazuj neposredno brez certificirane zaščite.</p></footer>
+</div>
+<script>
+(function(){"use strict";
+const events=[{"date": "2027-01-03", "title": "Zemlja v periheliju", "type": "planet", "description": "Zemlja je najbližje Soncu, približno 147 milijonov kilometrov."}, {"date": "2027-01-03", "title": "Venera – največja zahodna elongacija", "type": "planet", "description": "Venera je dobro vidna na jutranjem nebu."}, {"date": "2027-01-04", "title": "Kvadrantidi", "type": "meteor", "description": "Vrhunec meteorskega roja. Pričakovani ZHR okoli 80; ugodne Lunine razmere."}, {"date": "2027-01-07", "title": "Mlaj", "type": "moon", "description": ""}, {"date": "2027-01-22", "title": "Polna luna – superluna", "type": "moon", "description": "Polna luna blizu perigeja; nekoliko večja in svetlejša od povprečne."}, {"date": "2027-02-06", "title": "Kolobarjasti Sončev mrk", "type": "eclipse", "description": "Iz Slovenije ne bo viden."}, {"date": "2027-02-06", "title": "Mlaj", "type": "moon", "description": ""}, {"date": "2027-02-11", "title": "Opozicija Jupitra", "type": "planet", "description": "Jupiter bo viden skoraj vso noč."}, {"date": "2027-02-19", "title": "Opozicija Marsa", "type": "planet", "description": "Mars bo svetel in v ugodnem položaju za opazovanje."}, {"date": "2027-02-21", "title": "Polsenčni Lunin mrk", "type": "eclipse", "description": "Viden tudi iz Slovenije; sprememba svetlosti bo razmeroma nežna."}, {"date": "2027-02-21", "title": "Polna luna", "type": "moon", "description": ""}, {"date": "2027-03-08", "title": "Mlaj", "type": "moon", "description": ""}, {"date": "2027-03-17", "title": "Merkur – največja zahodna elongacija", "type": "planet", "description": "Iskanje Merkurja na jutranjem nebu."}, {"date": "2027-03-20", "title": "Pomladno enakonočje", "type": "season", "description": "Začetek astronomske pomladi."}, {"date": "2027-03-22", "title": "Polna luna", "type": "moon", "description": ""}, {"date": "2027-03-31", "title": "Navidezno srečanje Marsa in Jupitra", "type": "planet", "description": "Planeta bosta na nebu razmeroma blizu skupaj."}, {"date": "2027-04-07", "title": "Mlaj", "type": "moon", "description": ""}, {"date": "2027-04-21", "title": "Polna luna", "type": "moon", "description": ""}, {"date": "2027-04-23", "title": "Liridi", "type": "meteor", "description": "Meteorski roj, ZHR približno 18. Opazovanje bo motila Luna."}, {"date": "2027-05-06", "title": "Eta Akvaridi", "type": "meteor", "description": "Vrh aktivnosti okoli 5.–6. maja; ZHR približno 50. Radiant je iz Slovenije nizko."}, {"date": "2027-05-06", "title": "Mlaj", "type": "moon", "description": ""}, {"date": "2027-05-07", "title": "Navidezno srečanje Venere in Saturna", "type": "planet", "description": "Planeta bosta blizu skupaj, a težko opazljiva zaradi bližine Sonca."}, {"date": "2027-05-20", "title": "Polna luna", "type": "moon", "description": ""}, {"date": "2027-05-28", "title": "Merkur – največja vzhodna elongacija", "type": "planet", "description": "Merkur na večernem nebu."}, {"date": "2027-06-04", "title": "Mlaj", "type": "moon", "description": ""}, {"date": "2027-06-19", "title": "Polna luna", "type": "moon", "description": ""}, {"date": "2027-06-21", "title": "Poletni solsticij", "type": "season", "description": "Začetek astronomskega poletja; najdaljši dan."}, {"date": "2027-07-04", "title": "Mlaj", "type": "moon", "description": ""}, {"date": "2027-07-05", "title": "Zemlja v afeliju", "type": "planet", "description": "Zemlja je najdlje od Sonca, približno 152 milijonov kilometrov."}, {"date": "2027-07-15", "title": "Merkur – največja zahodna elongacija", "type": "planet", "description": ""}, {"date": "2027-07-18", "title": "Polna luna", "type": "moon", "description": ""}, {"date": "2027-07-29", "title": "Južni delta Akvaridi", "type": "meteor", "description": "Maksimum konec julija; ZHR približno 25."}, {"date": "2027-08-02", "title": "Delni Sončev mrk v Sloveniji", "type": "eclipse", "description": "Iz Slovenije bo viden delni Sončev mrk. OPAZOVANJE LE Z USTREZNO ZAŠČITO OČI!"}, {"date": "2027-08-02", "title": "Mlaj", "type": "moon", "description": ""}, {"date": "2027-08-13", "title": "Perzeidi", "type": "meteor", "description": "ZHR običajno okoli 110–120; možnost povečanega delovanja. Svetla Luna bo otežila opazovanje."}, {"date": "2027-08-17", "title": "Polna luna", "type": "moon", "description": ""}, {"date": "2027-08-17", "title": "Polsenčni Lunin mrk", "type": "eclipse", "description": "Iz Slovenije ne bo viden."}, {"date": "2027-08-31", "title": "Mlaj", "type": "moon", "description": ""}, {"date": "2027-09-16", "title": "Polna luna", "type": "moon", "description": ""}, {"date": "2027-09-23", "title": "Jesensko enakonočje", "type": "season", "description": "Začetek astronomske jeseni."}, {"date": "2027-09-28", "title": "Opozicija Neptuna", "type": "planet", "description": "Navidezna magnituda približno +7,8; za opazovanje priporočljiv daljnogled ali teleskop."}, {"date": "2027-09-30", "title": "Mlaj", "type": "moon", "description": ""}, {"date": "2027-10-09", "title": "Drakonidi", "type": "meteor", "description": "Navadno skromen meteorski roj; aktivnost lahko niha."}, {"date": "2027-10-15", "title": "Polna luna", "type": "moon", "description": ""}, {"date": "2027-10-18", "title": "Opozicija Saturna", "type": "planet", "description": "Saturn bo viden skoraj vso noč."}, {"date": "2027-10-22", "title": "Orionidi", "type": "meteor", "description": "Pričakovani ZHR približno 20; opazovanje bo motila pojemajoča Luna."}, {"date": "2027-10-29", "title": "Mlaj", "type": "moon", "description": ""}, {"date": "2027-11-06", "title": "Južni Tavridi", "type": "meteor", "description": "Nizka aktivnost, ZHR približno 5–10; mogoči zelo svetli bolidi."}, {"date": "2027-11-13", "title": "Severni Tavridi", "type": "meteor", "description": "ZHR približno 5; mogoči svetli bolidi."}, {"date": "2027-11-14", "title": "Polna luna", "type": "moon", "description": ""}, {"date": "2027-11-18", "title": "Leonidi", "type": "meteor", "description": "ZHR približno 15 ali več; mogoča kratkotrajna povečanja aktivnosti."}, {"date": "2027-11-25", "title": "Navidezno srečanje Venere in Marsa", "type": "planet", "description": "Zelo majhna kotna razdalja, vendar zahtevno opazovanje blizu Sonca."}, {"date": "2027-11-28", "title": "Mlaj", "type": "moon", "description": ""}, {"date": "2027-11-30", "title": "Opozicija Urana", "type": "planet", "description": "Za lažje iskanje priporočljiv daljnogled."}, {"date": "2027-12-13", "title": "Polna luna", "type": "moon", "description": ""}, {"date": "2027-12-14", "title": "Geminidi", "type": "meteor", "description": "ZHR približno 150; zelo svetla Luna bo motila opazovanje."}, {"date": "2027-12-22", "title": "Zimski solsticij", "type": "season", "description": "Začetek astronomske zime; najkrajši dan."}, {"date": "2027-12-23", "title": "Ursidi", "type": "meteor", "description": "ZHR približno 10; ugodne Lunine razmere."}, {"date": "2027-12-27", "title": "Mlaj", "type": "moon", "description": ""}];
+const months=['Januar','Februar','Marec','April','Maj','Junij','Julij','Avgust','September','Oktober','November','December'];
+const icons={meteor:'☄️',planet:'🪐',moon:'🌕',eclipse:'🌘',season:'☀️'};
+const root=document.getElementById('astronomski-koledar-2027');
+if(!root)return;
+const $=id=>root.querySelector('#'+id);
+const monthSelect=$('ak-month'),prev=$('ak-prev'),next=$('ak-next'),days=$('ak-days'),details=$('ak-details'),list=$('ak-list');
+let month=0,selected=null;
+const pad=n=>String(n).padStart(2,'0');
+const dateKey=d=>`2027-${pad(month+1)}-${pad(d)}`;
+const make=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x};
+months.forEach((name,i)=>{const opt=make('option','',`${name} 2027`);opt.value=String(i);monthSelect.append(opt)});
+function drawDetail(date){selected=date;details.replaceChildren();const matching=events.filter(e=>e.date===date);
+ if(!matching.length){details.hidden=true;}else{details.hidden=false;details.append(make('h3','',`${Number(date.slice(8))}. ${months[month].toLowerCase()} 2027`));matching.forEach(e=>{const p=make('p');const s=make('strong','',`${icons[e.type]} ${e.title}`);p.append(s);if(e.description)p.append(document.createTextNode(' — '+e.description));details.append(p)})}
+ days.querySelectorAll('.ak-day').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.date===selected)));
+}
+function draw(){const name=months[month];monthSelect.value=String(month);$('ak-month-title').textContent=`${name} 2027`;
+ const monthEvents=events.filter(e=>Number(e.date.slice(5,7))===month+1);
+ $('ak-count').textContent=`${monthEvents.length} označenih dogodkov`;
+ prev.disabled=month===0;next.disabled=month===11;
+ days.replaceChildren();list.replaceChildren();details.hidden=true;selected=null;
+ const offset=(new Date(Date.UTC(2027,month,1)).getUTCDay()+6)%7;
+ const total=new Date(Date.UTC(2027,month+1,0)).getUTCDate();
+ for(let n=0;n<Math.ceil((offset+total)/7)*7;n++){
+ const day=n-offset+1;if(day<1||day>total){days.append(make('div','ak-blank'));continue}
+ const date=dateKey(day),todayEvents=monthEvents.filter(e=>e.date===date);
+ const b=make('button','ak-day'+(todayEvents.length?' has-events':''));b.type='button';b.dataset.date=date;b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',`${day}. ${name.toLowerCase()}${todayEvents.length?': '+todayEvents.map(e=>e.title).join(', '):''}`);
+ b.append(make('span','ak-daynum',String(day)));
+ if(todayEvents.length)b.append(make('span','ak-icons',todayEvents.map(e=>icons[e.type]).join(' ')));
+ b.addEventListener('click',()=>drawDetail(date));days.append(b);
+ }
+ monthEvents.forEach(e=>{
+ const li=make('li'),button=make('button','ak-event'),dateBox=make('span','ak-date',String(Number(e.date.slice(8)))),copy=make('span');button.type='button';
+ copy.append(make('strong','',`${icons[e.type]} ${e.title}`));if(e.description)copy.append(make('small','',e.description));button.append(dateBox,copy);
+ button.addEventListener('click',()=>{drawDetail(e.date);details.scrollIntoView({behavior:'smooth',block:'nearest'})});li.append(button);list.append(li)
+ });
+}
+prev.addEventListener('click',()=>{if(month>0){month--;draw()}});next.addEventListener('click',()=>{if(month<11){month++;draw()}});
+monthSelect.addEventListener('change',()=>{month=Number(monthSelect.value);draw()});draw();
+})();
+</script>
+</body>
+</html>
